@@ -34,16 +34,20 @@ description='''
     ordering="NONE"
     side="BOTH"
 
+# Ars Nouveau must load BEFORE this mod: GuiManaHUD registers its mana bar with
+# RegisterGuiOverlaysEvent#registerAboveAll, which appends in mod load order.
+# If this mod loads first, its mana text layer is appended first and the opaque
+# mana bar is drawn on top of it, hiding the "current / max" text.
 [[dependencies.arsmanahud]]
     modId="ars_nouveau"
     mandatory=true
     versionRange="[4.12.0,)"
-    ordering="NONE"
+    ordering="AFTER"
     side="BOTH"
 
 [[dependencies.arsmanahud]]
     modId="jade"
     mandatory=false
-    versionRange="[11.13.2,)"
+    versionRange="[11.11.1,)"
     ordering="NONE"
     side="BOTH"
