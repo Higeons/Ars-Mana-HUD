@@ -38,16 +38,20 @@ description='''
     ordering="NONE"
     side="BOTH"
 
+# Load after Ars Nouveau so HUD layer registration order is deterministic.
+# On 1.21.1 the above-all text layer already wins over Ars' crosshair-anchored
+# mana bar layer, but keeping the same constraint as the 1.20.1 branch avoids
+# order-dependent rendering if Ars changes its anchoring.
 [[dependencies.arsmanahud]]
     modId="ars_nouveau"
     type="required"
-    versionRange="[5.13.0,)"
-    ordering="NONE"
+    versionRange="[5.10.6,)"
+    ordering="AFTER"
     side="BOTH"
 
 [[dependencies.arsmanahud]]
     modId="jade"
     type="optional"
-    versionRange="[15.10.6,)"
+    versionRange="[15.10.3,)"
     ordering="NONE"
     side="BOTH"
