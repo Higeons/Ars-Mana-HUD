@@ -12,8 +12,8 @@
 
 | 版本 | 分支 | 模组加载器 | Minecraft | 新生魔艺 | 可选前置 Jade | 构建产物 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Forge 版 | `main` | Forge `47.4.5` | `1.20.1` | `4.12.7.264` | `11.13.2` | `build/libs/arsmanahud-<mod_version>.jar` |
-| NeoForge 版 | `neoforge-1.21.1` | NeoForge `21.1.235` | `1.21.1` | `5.13.0` | `15.10.6` | `build/libs/arsmanahud-<mod_version>.jar` |
+| Forge 版 | `main` | Forge `47.4.5` | `1.20.1` | `4.12.4.241` | `11.11.1` | `build/libs/arsmanahud-<mod_version>.jar` |
+| NeoForge 版 | `neoforge-1.21.1` | NeoForge `21.1.203` | `1.21.1` | `5.10.6` | `15.10.3` | `build/libs/arsmanahud-<mod_version>.jar` |
 
 两个分支共享同一套功能设计，但代码与构建体系各自独立，属于**无关联历史**：功能同步一律采用人工移植，**禁止 `git merge` / `cherry-pick`**。
 
@@ -53,7 +53,7 @@
 
 ## 安装
 
-1. 安装对应 Minecraft 版本的模组加载器：Forge `47.4.5`（1.20.1）或 NeoForge `21.1.235`（1.21.1）；
+1. 安装对应 Minecraft 版本的模组加载器：Forge `47.4.5`（1.20.1）或 NeoForge `21.1.203`（1.21.1）；
 2. 安装对应版本的**新生魔艺（Ars Nouveau）**（版本见上方对照表）；
 3. 将对应版本的 jar 放入游戏 `mods/` 目录（可从 Releases 页面下载，或按下文自行构建）；
 4. （可选）安装 **Jade**，以获得第 6 项容器数量显示。
