@@ -20,9 +20,10 @@ import snownee.jade.api.WailaPlugin;
  * registering for {@link Relay} covers all five relay (魔源中继器) variants
  * (splitter / collector / deposit / warp).
  * <p>
- * Packs that replace Jade's plugin scan with a whitelist never reach this class;
- * {@link JadeDirectRegistration} re-registers the same providers directly on
- * Jade's registration singleton as a fallback.
+ * This scan is the only registration path on 1.21.1: Jade 15.x rejects
+ * duplicate provider UIDs in HierarchyLookup.loadComplete, so registering the
+ * same provider a second time (as the 1.20.1 direct-registration fallback does
+ * for packs that whitelist plugins via Mixin) crashes the game.
  */
 @WailaPlugin(ArsManaHud.MODID)
 public class ArsManaHudJadePlugin implements IWailaPlugin {

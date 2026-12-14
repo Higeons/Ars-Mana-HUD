@@ -47,12 +47,9 @@ public enum ContainerAmountProvider implements IBlockComponentProvider {
         if (blockEntity == null) {
             return;
         }
-        // Lines are tagged with the provider UID and removed before adding, so the
-        // provider can be registered twice (plugin scan + direct registration, see
-        // JadeDirectRegistration) without duplicating lines on the same tooltip.
+        // Lines are tagged with the provider UID so Jade can order and filter them.
         ResourceLocation uid = getUid();
         if (blockEntity instanceof SourceJarTile sourceJar) {
-            tooltip.remove(uid);
             tooltip.add(Component.translatable(
                     "hud." + ArsManaHud.MODID + ".jade.source",
                     sourceJar.getSource(), sourceJar.getMaxSource()), uid);
@@ -66,7 +63,6 @@ public enum ContainerAmountProvider implements IBlockComponentProvider {
             if (potion.isEmpty()) {
                 return;
             }
-            tooltip.remove(uid);
             tooltip.add(Component.translatable(
                     "hud." + ArsManaHud.MODID + ".jade.potion",
                     PotionContents.createItemStack(Items.POTION, potion.get()).getHoverName(),
@@ -78,7 +74,6 @@ public enum ContainerAmountProvider implements IBlockComponentProvider {
             // The relay tile class itself references geckolib, so relays are
             // recognized through their block superclass instead (all five relay
             // variants extend Relay; the provider is only registered for those blocks).
-            tooltip.remove(uid);
             tooltip.add(Component.translatable(
                     "hud." + ArsManaHud.MODID + ".jade.cache",
                     sourceTile.getSource(), sourceTile.getMaxSource()), uid);
